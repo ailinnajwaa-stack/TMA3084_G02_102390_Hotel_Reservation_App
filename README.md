@@ -1,17 +1,10 @@
-# hotel_reservation_app
+# TMA3084_G02_102390_Hotel_Reservation_App
 
-A new Flutter project.
+![CI](https://github.com/ailinnajwaa-stack/TMA3084_G02_102390_Hotel_Reservation_App/actions/workflows/ci.yml/badge.svg)
 
-## Getting Started
+A Flutter hotel room reservation prototype built for **TMA3084 Lab 06**, featuring form validation, room preference selection, custom Material 3 styling, UI animations, automated unit/widget tests, and a GitHub Actions CI coverage pipeline.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Features
+- **Booking Form (`BookingFormPage`)**: Guest name and phone validation, check-in date picker, guest count slider (1–6), room preference `SegmentedButton` (Single, Double, Family), breakfast toggle, and hotel policy acceptance.
+- **Room Catalogue (`RoomListPage`)**: Displays booking summary details and an expandable room comparison list (`ExpansionPanelList`) defaulting to the guest's preferred room.
+- **Custom UI & Animations**: Custom emerald/teal `ColorScheme`, rounded `Card` containers, leading form icons, `AnimatedSize` transitions for inline validation and expansion panels, and `AnimatedSwitcher` for guest count updates.
