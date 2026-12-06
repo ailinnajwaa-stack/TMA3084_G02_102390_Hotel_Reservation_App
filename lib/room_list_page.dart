@@ -35,27 +35,45 @@ class _RoomListPageState extends State<RoomListPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Check-in ${widget.checkIn}'),
-            const SizedBox(height: 4),
-            Text('${widget.guests} guests'),
+            Card(
+              elevation: 1,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Check-in ${widget.checkIn}'),
+                    const SizedBox(height: 4),
+                    Text('${widget.guests} guests'),
+                  ],
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
-            ExpansionPanelList(
-              expansionCallback: (int index, bool isExpanded) {
-                setState(() => _rooms[index].isExpanded = isExpanded);
-              },
-              children: _rooms.map<ExpansionPanel>((RoomType room) {
-                return ExpansionPanel(
-                  isExpanded: room.isExpanded,
-                  canTapOnHeader: true,
-                  headerBuilder: (BuildContext context, bool isExpanded) {
-                    return ListTile(
-                      leading: Icon(room.icon),
-                      title: Text(room.name),
-                    );
-                  },
-                  body: ListTile(title: Text(room.description)),
-                );
-              }).toList(),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeInOut,
+              child: ExpansionPanelList(
+                expansionCallback: (int index, bool isExpanded) {
+                  setState(() => _rooms[index].isExpanded = isExpanded);
+                },
+                children: _rooms.map<ExpansionPanel>((RoomType room) {
+                  return ExpansionPanel(
+                    isExpanded: room.isExpanded,
+                    canTapOnHeader: true,
+                    headerBuilder: (BuildContext context, bool isExpanded) {
+                      return ListTile(
+                        leading: Icon(room.icon),
+                        title: Text(room.name),
+                      );
+                    },
+                    body: ListTile(title: Text(room.description)),
+                  );
+                }).toList(),
+              ),
             ),
           ],
         ),

@@ -8,8 +8,23 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: BookingFormPage(),
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF0F5C5C),
+      brightness: Brightness.light,
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: colorScheme,
+        useMaterial3: true,
+        appBarTheme: AppBarTheme(
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
+          centerTitle: false,
+        ),
+      ),
+      home: const BookingFormPage(),
     );
   }
 }
