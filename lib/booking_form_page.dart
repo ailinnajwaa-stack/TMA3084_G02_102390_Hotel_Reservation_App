@@ -4,7 +4,7 @@ import 'room_type.dart';
 import 'validators.dart';
 import 'map_page.dart';
 import 'auth_page.dart';
-
+import 'gemini_assistant_page.dart';
 
 class BookingFormPage extends StatefulWidget {
   const BookingFormPage({super.key, this.onReserve});
@@ -116,7 +116,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
     );
 
     return Scaffold(
-            appBar: AppBar(
+      appBar: AppBar(
         title: const Text('Book a Room'),
         actions: [
           IconButton(
@@ -131,6 +131,13 @@ class _BookingFormPageState extends State<BookingFormPage> {
             tooltip: 'Hotel map',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const MapPage()),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.auto_awesome),
+            tooltip: 'Gemini Assistant',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const GeminiAssistantPage()),
             ),
           ),
         ],
