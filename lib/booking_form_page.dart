@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'room_list_page.dart';
 import 'room_type.dart';
 import 'validators.dart';
+import 'map_page.dart';
 
 class BookingFormPage extends StatefulWidget {
   const BookingFormPage({super.key});
@@ -84,7 +85,18 @@ class _BookingFormPageState extends State<BookingFormPage> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Book a Room')),
+      appBar: AppBar(
+  title: const Text('Book a Room'),
+  actions: [
+    IconButton(
+      icon: const Icon(Icons.map),
+      tooltip: 'Hotel map',
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const MapPage()),
+      ),
+    ),
+  ],
+),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
