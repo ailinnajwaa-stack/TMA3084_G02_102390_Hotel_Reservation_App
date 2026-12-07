@@ -3,9 +3,13 @@ import 'room_list_page.dart';
 import 'room_type.dart';
 import 'validators.dart';
 import 'map_page.dart';
+import 'auth_page.dart';
+
 
 class BookingFormPage extends StatefulWidget {
-  const BookingFormPage({super.key});
+  const BookingFormPage({super.key, this.onReserve});
+
+  final Future<void> Function(Map<String, Object?> data)? onReserve;
 
   @override
   State<BookingFormPage> createState() => _BookingFormPageState();
@@ -48,7 +52,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
     });
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final formIsValid = _formKey.currentState!.validate();
     final dateError = validateCheckIn(_checkIn);
     final policyError = validateAgreement(_accepted);
@@ -61,11 +65,38 @@ class _BookingFormPageState extends State<BookingFormPage> {
     final guest = _nameController.text.trim();
     final checkInText =
         MaterialLocalizations.of(context).formatShortDate(_checkIn!);
-    ScaffoldMessenger.of(context).showSnackBar(
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+
+    final save = widget.onReserve;
+    if (save != null) {
+      try {
+        await save({
+          'guestName': guest,
+          'phone': _phoneController.text.trim(),
+          'checkIn': _checkIn!.toIso8601String(),
+          'guests': _guests.round(),
+          'room': _room.name,
+          'breakfast': _breakfast,
+        });
+      } catch (e) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              e is StateError
+                  ? e.message
+                  : 'Could not save the booking. Try again.',
+            ),
+          ),
+        );
+        return;
+      }
+    }
+
+    messenger.showSnackBar(
       SnackBar(content: Text('Booking saved for $guest')),
     );
-    Navigator.push(
-      context,
+    navigator.push(
       MaterialPageRoute<void>(
         builder: (_) => RoomListPage(
           preferred: _room,
@@ -85,18 +116,25 @@ class _BookingFormPageState extends State<BookingFormPage> {
     );
 
     return Scaffold(
-      appBar: AppBar(
-  title: const Text('Book a Room'),
-  actions: [
-    IconButton(
-      icon: const Icon(Icons.map),
-      tooltip: 'Hotel map',
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const MapPage()),
+            appBar: AppBar(
+        title: const Text('Book a Room'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.account_circle),
+            tooltip: 'Sign up or log in',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AuthPage()),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.map),
+            tooltip: 'Hotel map',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const MapPage()),
+            ),
+          ),
+        ],
       ),
-    ),
-  ],
-),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(

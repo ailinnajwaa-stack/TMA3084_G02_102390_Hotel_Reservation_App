@@ -3,6 +3,7 @@ import 'booking_form_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'reservation_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +35,7 @@ class MainApp extends StatelessWidget {
           centerTitle: false,
         ),
       ),
-      home: const BookingFormPage(),
+            home: BookingFormPage(onReserve: saveReservation),
     );
   }
 }
