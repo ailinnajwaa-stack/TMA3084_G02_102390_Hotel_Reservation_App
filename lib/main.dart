@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
 import 'booking_form_page.dart';
+import 'map_page.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void main() => runApp(const MainApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await dotenv.load(fileName: '.env');
+  runApp(const MainApp());
+}
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -24,7 +35,7 @@ class MainApp extends StatelessWidget {
           centerTitle: false,
         ),
       ),
-      home: const BookingFormPage(),
+      home: const MapPage(),
     );
   }
 }
